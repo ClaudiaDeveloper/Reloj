@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reloj Digital Mejorado</title>
+    <style>
+        body{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            font-family: 'Courier New', Courier, monospace;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        h1{
+            margin-bottom: 20px;
+        }
+        #hora{
+            font-size: 4rem;
+            letter-spacing: 2px;
+        }
+        #fecha{
+            font-size: 1.5rem;
+            margin-top: 10px;
+        }
+        button{
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 8px;
+            cursor:pointer;
+            background-color: #007bff;
+            color: white;
+            transition: 0.2s;
+        }
+        button:hover{
+            background-color: #0056b3;
+        }
+        /* Modo Oscuro*/
+        .oscuro{
+            background-color: #0d1117;
+            color: #00ffcc;
+        }
+        /*Modo Claro*/
+        .claro{
+            background-color: #f5f5f5;
+            color: #222;
+        }
+    </style>
+</head>
+<body class="oscuro">
+    <h1>⏰ Reloj Digital Mejorado</h1>
+    <div id="hora">00:00:00</div>
+    <div id="fecha">Cargando...</div>
+    <button id="cambiarTema">Cambiar Tema</button>
+
+    <script>
+   function actualizarReloj() {
+      const ahora = new Date();
+
+      // Obtenemos horas, minutos y segundos
+      let horas = ahora.getHours();
+      let minutos = ahora.getMinutes();
+      let segundos = ahora.getSeconds();
+
+      // AM o PM
+      let periodo = "AM";
+      if (horas >= 12) {
+        periodo = "PM";
+        if (horas > 12) horas -= 12; // convertimos a formato 12h
+      }
+      if (horas === 0) {
+        horas = 12; // medianoche = 12 AM
+      }
+
+      // Agregar ceros si es necesario
+      horas = horas < 10 ? "0" + horas : horas;
+      minutos = minutos < 10 ? "0" + minutos : minutos;
+      segundos = segundos < 10 ? "0" + segundos : segundos;
+
+      // Mostrar hora con AM/PM
+      document.getElementById("hora").textContent = `${horas}:${minutos}:${segundos} ${periodo}`;
+
+      // Mostrar fecha
+      const opciones = { weekday: "long", year: "numeric", month: "long", day: "numeric" };
+      const fechaFormateada = ahora.toLocaleDateString("es-ES", opciones);
+      document.getElementById("fecha").textContent = fechaFormateada;
+    }
+
+    // Llamamos a la función cada 1 segundo
+    setInterval(actualizarReloj, 1000);
+    actualizarReloj();
+
+    // Alternar entre modo oscuro y claro
+    const botonTema = document.getElementById("cambiarTema");
+    botonTema.addEventListener("click", () => {
+      const body = document.body;
+      if (body.classList.contains("oscuro")) {
+        body.classList.remove("oscuro");
+        body.classList.add("claro");
+      } else {
+        body.classList.remove("claro");
+        body.classList.add("oscuro");
+      }
+    });
+    </script>
+    
+</body>
+</html>
